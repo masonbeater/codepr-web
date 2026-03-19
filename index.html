@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CodePR — AI Code Review Before Your PR</title>
+    <meta
+      name="description"
+      content="CodePR analyzes your git diff, extracts changed functions, and generates structured AI review reports in seconds."
+    />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#0b0f19" />
+    <link rel="canonical" href="https://www.codepr.ai/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="CodePR" />
+    <meta property="og:title" content="CodePR — AI Code Review Before Your PR" />
+    <meta
+      property="og:description"
+      content="Analyze git diff changes, extract functions, and generate structured AI code review reports before opening a PR."
+    />
+    <meta property="og:url" content="https://www.codepr.ai/" />
+    <meta property="og:image" content="https://www.codepr.ai/og-cover.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="CodePR — AI Code Review Before Your PR" />
+    <meta
+      name="twitter:description"
+      content="Fast, focused AI code review for developers. Open source CLI built for modern workflows."
+    />
+    <meta name="twitter:image" content="https://www.codepr.ai/og-cover.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#top" class="brand">CodePR</a>
+        <nav class="nav">
+          <a href="#features">Features</a>
+          <a href="#example">Example</a>
+          <a href="#roadmap">Roadmap</a>
+          <a href="#opensource">Open Source</a>
+        </nav>
+        <a class="btn btn-ghost" href="https://github.com" target="_blank" rel="noreferrer">GitHub</a>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">AI Code Review Before Your PR</p>
+            <h1>Catch risky code changes before review starts.</h1>
+            <p class="lead">
+              CodePR analyzes your git diff, extracts changed functions, and generates structured AI review reports in seconds.
+              Built for developers who want fast feedback before opening a pull request.
+            </p>
+            <div class="cta-row">
+              <a class="btn btn-primary" href="https://github.com" target="_blank" rel="noreferrer">⭐ Star on GitHub</a>
+              <a class="btn btn-secondary" href="#quickstart">Download CLI</a>
+            </div>
+            <div class="social-proof">
+              <span class="pill">Open Source</span>
+              <span class="pill">CLI First</span>
+              <span class="pill">CI Ready</span>
+              <span class="pill">OpenAI-Compatible</span>
+            </div>
+          </div>
+          <div class="terminal-card">
+            <div class="terminal-top">
+              <span></span><span></span><span></span>
+            </div>
+            <pre><code id="terminal-output"></code></pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container narrow">
+          <h2>Code Review Is Still Slow</h2>
+          <p>
+            Traditional code review relies heavily on human availability.
+          </p>
+          <p>
+            Large pull requests are difficult to review quickly, and important issues often slip through until late in the process.
+          </p>
+          <p>
+            AI tools exist, but many simply send entire files to LLMs, leading to noisy results and high token costs.
+          </p>
+        </div>
+      </section>
+
+      <section class="section section-alt">
+        <div class="container solution-grid">
+          <div>
+            <h2>CodePR Reviews Only What Matters</h2>
+            <p>
+              Instead of analyzing entire files, CodePR focuses on the most relevant parts of a change.
+            </p>
+            <p>
+              It extracts changed functions, adds surrounding context, and sends only the necessary code to the AI reviewer.
+            </p>
+            <p>
+              This keeps prompts small, fast, and accurate.
+            </p>
+          </div>
+          <div class="flow-card">
+            <h3>Pipeline</h3>
+            <ul>
+              <li>Git Diff</li>
+              <li>Function Extraction</li>
+              <li>Commit Intent Analysis</li>
+              <li>AI Review</li>
+              <li>Structured Report</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="features" class="section">
+        <div class="container">
+          <h2>Designed for Real Development Workflows</h2>
+          <div class="feature-grid">
+            <article class="feature-card">
+              <h3>Function-Level Review</h3>
+              <p>CodePR extracts only the functions affected by a change, reducing noise and token usage.</p>
+            </article>
+            <article class="feature-card">
+              <h3>Commit Intent Analysis</h3>
+              <p>CodePR understands developer intent from commit messages, making review context-aware and accurate.</p>
+            </article>
+            <article class="feature-card">
+              <h3>Structured Issues</h3>
+              <p>AI feedback returns as severity, file, line, title, explanation, and suggestion for CI integration.</p>
+            </article>
+            <article class="feature-card">
+              <h3>Developer-Friendly CLI</h3>
+              <p>Run reviews locally before opening a pull request for faster feedback loops.</p>
+            </article>
+            <article class="feature-card">
+              <h3>Transparent Debug Mode</h3>
+              <p>Inspect extracted functions, token estimates, and exact prompts sent to the model.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="example" class="section section-alt">
+        <div class="container">
+          <h2>Example AI Review Output</h2>
+          <div class="terminal-card large">
+            <pre><code>CodePR Review Report
+====================
+
+PR Intent
+---------
+Fix payment validation bug
+
+Components: payment service
+Risk: medium
+
+Issues
+------
+
+[HIGH] payment_service.go:84
+Missing null check before ProcessPayment
+
+Suggestion:
+Validate input before invoking ProcessPayment.
+
+Tests
+-----
+
+- Add test for invalid payment amount</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <h2>Where CodePR Helps Most</h2>
+          <div class="usecase-grid">
+            <article class="usecase">
+              <h3>Pre-PR Local Review</h3>
+              <p>Run CodePR locally to catch potential issues before opening a pull request.</p>
+            </article>
+            <article class="usecase">
+              <h3>CI Quality Gate</h3>
+              <p>Integrate CodePR into CI pipelines to review code changes automatically.</p>
+            </article>
+            <article class="usecase">
+              <h3>High-Risk Systems</h3>
+              <p>Extra validation for sensitive modules such as payments, permissions, financial systems, and authentication.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="opensource" class="section section-alt">
+        <div class="container narrow">
+          <h2>Open Source First</h2>
+          <p>CodePR CLI is fully open source.</p>
+          <p>
+            We believe developer tooling should be transparent, auditable, and easy to integrate.
+          </p>
+          <p>You can inspect how the review pipeline works and adapt it to your own workflows.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="https://github.com" target="_blank" rel="noreferrer">⭐ Star on GitHub</a>
+            <a class="btn btn-secondary" href="https://github.com" target="_blank" rel="noreferrer">View Repository</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="roadmap" class="section">
+        <div class="container">
+          <h2>What’s Next</h2>
+          <p class="lead">
+            CodePR CLI is the first step. We are building additional tools to bring AI-powered code review into modern development workflows.
+          </p>
+          <ul class="roadmap-list">
+            <li>GitHub App for automatic PR reviews</li>
+            <li>CI integrations</li>
+            <li>Team-level policy rules</li>
+            <li>SaaS review dashboard</li>
+            <li>Large repository optimization</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="quickstart" class="section section-alt">
+        <div class="container">
+          <h2>Quick Start</h2>
+          <div class="quick-grid">
+            <div class="quick-card">
+              <h3>Install</h3>
+              <pre><code>go build -o codepr .
+sudo install -m 755 codepr /usr/local/bin/codepr</code></pre>
+            </div>
+            <div class="quick-card">
+              <h3>Configure</h3>
+              <pre><code>codepr config set api_key &lt;your_api_key&gt;
+codepr config set base_url https://api.deepseek.com/v1
+codepr config set model deepseek-chat</code></pre>
+            </div>
+            <div class="quick-card">
+              <h3>Run</h3>
+              <pre><code>codepr review
+codepr review --last
+codepr review --repo /path/to/repo</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container narrow">
+          <h2>Get Product Updates</h2>
+          <p class="lead">Join the waitlist for GitHub App updates, SaaS dashboard previews, and early access invites.</p>
+          <form id="waitlist-form" class="waitlist-form">
+            <input id="waitlist-email" type="email" name="email" autocomplete="email" placeholder="you@company.com" required />
+            <button type="submit" class="btn btn-primary">Join Waitlist</button>
+          </form>
+          <p id="waitlist-feedback" class="waitlist-feedback" aria-live="polite"></p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <h3>CodePR</h3>
+          <p>AI-powered code review for modern development teams.</p>
+        </div>
+        <div class="footer-links">
+          <a href="https://github.com" target="_blank" rel="noreferrer">GitHub</a>
+          <a href="#quickstart">Documentation</a>
+          <a href="#quickstart">CLI</a>
+          <a href="#roadmap">Roadmap</a>
+        </div>
+      </div>
+      <p class="copyright">© <span id="year"></span> CodePR. All rights reserved.</p>
+    </footer>
+
+    <script src="./script.js"></script>
+  </body>
+  </html>
