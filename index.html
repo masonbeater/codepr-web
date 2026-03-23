@@ -45,7 +45,7 @@
           <a href="#roadmap">Roadmap</a>
           <a href="#opensource">Open Source</a>
         </nav>
-        <a class="btn btn-ghost" href="https://github.com" target="_blank" rel="noreferrer">GitHub</a>
+        <a class="btn btn-ghost" href="https://github.com/masonbeater/codepr-cli" target="_blank" rel="noreferrer">GitHub</a>
       </div>
     </header>
 
@@ -54,20 +54,18 @@
         <div class="container hero-grid">
           <div class="hero-copy">
             <p class="eyebrow">AI Code Review Before Your PR</p>
-            <h1>Catch risky code changes before review starts.</h1>
+            <h1>AI reviews your code before your teammates do</h1>
             <p class="lead">
-              CodePR analyzes your git diff, extracts changed functions, and generates structured AI review reports in seconds.
-              Built for developers who want fast feedback before opening a pull request.
+              Catch bugs, enforce standards, and ship faster — directly from your terminal.
             </p>
             <div class="cta-row">
-              <a class="btn btn-primary" href="https://github.com" target="_blank" rel="noreferrer">⭐ Star on GitHub</a>
-              <a class="btn btn-secondary" href="#quickstart">Download CLI</a>
+              <a class="btn btn-primary" href="#quickstart">Get Started</a>
+              <a class="btn btn-secondary" href="https://github.com/masonbeater/codepr-cli" target="_blank" rel="noreferrer">View on GitHub</a>
             </div>
             <div class="social-proof">
               <span class="pill">Open Source</span>
               <span class="pill">CLI First</span>
-              <span class="pill">CI Ready</span>
-              <span class="pill">OpenAI-Compatible</span>
+              <span class="pill">No code leaves your control</span>
             </div>
           </div>
           <div class="terminal-card">
@@ -75,6 +73,21 @@
               <span></span><span></span><span></span>
             </div>
             <pre><code id="terminal-output"></code></pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container narrow quick-start-block">
+          <h2>Quick Start</h2>
+          <div class="terminal-card">
+            <div class="terminal-top">
+              <span></span><span></span><span></span>
+            </div>
+            <pre><code>go build -o codepr .
+sudo install -m 755 codepr /usr/local/bin/codepr
+cd your-repo
+codepr review</code></pre>
           </div>
         </div>
       </section>
@@ -127,23 +140,23 @@
           <div class="feature-grid">
             <article class="feature-card">
               <h3>Function-Level Review</h3>
-              <p>CodePR extracts only the functions affected by a change, reducing noise and token usage.</p>
+              <p>Focus only on changed functions. Keep prompts small and avoid LLM hallucinations.</p>
             </article>
             <article class="feature-card">
               <h3>Commit Intent Analysis</h3>
-              <p>CodePR understands developer intent from commit messages, making review context-aware and accurate.</p>
+              <p>Automatically extract developer intent to provide context-aware and actionable feedback.</p>
             </article>
             <article class="feature-card">
               <h3>Structured Issues</h3>
-              <p>AI feedback returns as severity, file, line, title, explanation, and suggestion for CI integration.</p>
+              <p>Receive parsed output with severity, line numbers, and suggestions—ready for CI/CD rules.</p>
             </article>
             <article class="feature-card">
               <h3>Developer-Friendly CLI</h3>
-              <p>Run reviews locally before opening a pull request for faster feedback loops.</p>
+              <p>Review code locally and catch bugs before your teammates are even notified.</p>
             </article>
             <article class="feature-card">
               <h3>Transparent Debug Mode</h3>
-              <p>Inspect extracted functions, token estimates, and exact prompts sent to the model.</p>
+              <p>Audit token usage, extracted contexts, and raw LLM prompts without leaving the terminal.</p>
             </article>
           </div>
         </div>
@@ -151,31 +164,31 @@
 
       <section id="example" class="section section-alt">
         <div class="container">
-          <h2>Example AI Review Output</h2>
-          <div class="terminal-card large">
-            <pre><code>CodePR Review Report
-====================
-
-PR Intent
----------
-Fix payment validation bug
-
-Components: payment service
-Risk: medium
-
-Issues
-------
-
-[HIGH] payment_service.go:84
-Missing null check before ProcessPayment
-
-Suggestion:
-Validate input before invoking ProcessPayment.
+          <h2>See It In Action</h2>
+          <div class="demo-grid">
+            <div class="demo-col">
+              <h3 class="demo-label">Before CodePR <span class="badge warning">Risky</span></h3>
+              <p class="demo-desc">PR opened with unhandled edge cases and missing tests.</p>
+              <div class="terminal-card">
+                <pre><code class="diff">diff --git a/payment.go b/payment.go
++ func Process(req Request) {
++   // No validation
++   db.Save(req.Amount)
++ }</code></pre>
+              </div>
+            </div>
+            <div class="demo-col">
+              <h3 class="demo-label">After CodePR <span class="badge success">Safe</span></h3>
+              <p class="demo-desc">Issues caught locally before teammates are pinged.</p>
+              <div class="terminal-card">
+                <pre><code>[HIGH] payment.go:2
+Missing validation before db save.
+Suggestion: Add req.Amount > 0 check.
 
 Tests
------
-
-- Add test for invalid payment amount</code></pre>
+- Add test for negative amount</code></pre>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -202,15 +215,15 @@ Tests
 
       <section id="opensource" class="section section-alt">
         <div class="container narrow">
-          <h2>Open Source First</h2>
+          <h2>Built in the open. Trusted by developers.</h2>
           <p>CodePR CLI is fully open source.</p>
           <p>
-            We believe developer tooling should be transparent, auditable, and easy to integrate.
+            We believe developer tooling should be transparent, auditable, and easy to customize.
           </p>
-          <p>You can inspect how the review pipeline works and adapt it to your own workflows.</p>
+          <p>You can inspect how the review pipeline works and adapt it to your own workflows without locking your code into a black box.</p>
           <div class="cta-row">
-            <a class="btn btn-primary" href="https://github.com" target="_blank" rel="noreferrer">⭐ Star on GitHub</a>
-            <a class="btn btn-secondary" href="https://github.com" target="_blank" rel="noreferrer">View Repository</a>
+            <a class="btn btn-primary" href="https://github.com/masonbeater/codepr-cli" target="_blank" rel="noreferrer">⭐ Star on GitHub</a>
+            <a class="btn btn-secondary" href="https://github.com/masonbeater/codepr-cli" target="_blank" rel="noreferrer">View Repository</a>
           </div>
         </div>
       </section>
@@ -276,7 +289,7 @@ codepr review --repo /path/to/repo</code></pre>
           <p>AI-powered code review for modern development teams.</p>
         </div>
         <div class="footer-links">
-          <a href="https://github.com" target="_blank" rel="noreferrer">GitHub</a>
+          <a href="https://github.com/masonbeater/codepr-cli" target="_blank" rel="noreferrer">GitHub</a>
           <a href="#quickstart">Documentation</a>
           <a href="#quickstart">CLI</a>
           <a href="#roadmap">Roadmap</a>
